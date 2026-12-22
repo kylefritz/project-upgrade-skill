@@ -114,8 +114,15 @@ python3 -m http.server 8765 -d /tmp/preview
 ## Companion: pr-screenshot-skill
 
 [**pr-screenshot-skill**](https://github.com/kylefritz/pr-screenshot-skill) puts screenshots in
-PR descriptions, hosted in the repo itself on a hidden ref, so they work in private repos with
-no bucket. This skill uses it for every PR it opens.
+PR descriptions, uploaded with GitHub's own attachments, so they work in private repos and
+nothing is pushed to the repo. This skill uses it for every PR it opens.
+
+## Event log
+
+Off unless you turn it on: if `~/.local/state/skill-events/` exists (or the folder in
+`$SKILL_EVENTS_DIR`), each script adds one JSON line to `project-upgrade.jsonl` there with the
+time, the operation, whether it worked, how long it took and a few counts. No file names, repo
+names or content, and nothing leaves your machine.
 
 ## License
 

@@ -14,6 +14,8 @@ import json
 import sys
 from pathlib import Path
 
+from event_log import logged
+
 ROOT = Path(__file__).resolve().parent.parent
 SKELETON = (
     '<!doctype html><html><head><meta charset="utf-8">'
@@ -56,4 +58,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    logged("preview", main)

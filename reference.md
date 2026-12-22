@@ -2,8 +2,23 @@
 
 Both pages are templates in `pages/`. Each is a Claude artifact whose content lives in the
 artifact's own database, so you publish the HTML once and then only write documents with the
-`ArtifactData` tool. Load the `artifact-capabilities` skill before the first publish (the tool
-requires it before passing `capabilities`).
+`ArtifactData` tool.
+
+**Which tools you have.** The calls below use the names `Artifact`, `ArtifactData` and
+`ArtifactComments`. Some sessions have the same jobs as separate `mcp__claude-artifacts__*` tools
+instead (load them with ToolSearch). Those take the page's `slug`, not its `url`:
+
+| Here | There |
+|---|---|
+| publish with `capabilities` | `publish_files`, then `declare_capabilities` with the same object |
+| `ArtifactData` `batch` | `db_write` with `ops: [{ "op", "path", "data", "ifVersion" }]` |
+| `query`, `list`, `profiles` | `db_query`, `db_list`, `db_profiles` (`asLevel`, not `as_level`) |
+| publish with `asset: true` | `upload_asset` |
+| `ArtifactComments` | `read_comments`, `reply_comment` |
+
+Read the capabilities guidance before the first publish: `describe_capabilities`, or the skill the
+Artifact tool names. Either way, a write to a document that already exists needs its current
+version, or the whole batch is refused with `version_mismatch`.
 
 | Page | Template | Owner-written collections | Claude-written collections |
 |---|---|---|---|

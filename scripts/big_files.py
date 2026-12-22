@@ -21,6 +21,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from event_log import logged
+
 LOCKS = {"package-lock.json", "yarn.lock", "pnpm-lock.yaml", "bun.lockb", "bun.lock",
          "gemfile.lock", "poetry.lock", "uv.lock", "cargo.lock", "composer.lock",
          "podfile.lock", "go.sum", "pipfile.lock", "mix.lock", "flake.lock"}
@@ -131,7 +133,8 @@ def main():
         n, size = totals[k]
         if n:
             print(f"{k:<6}  {n:>6}  {human(size):>9}  {HOW[k]}")
+    return {"files": sum(n for n, _ in totals.values()), "big": len(rows), "copies": len(dupes)}
 
 
 if __name__ == "__main__":
-    main()
+    logged("big-files", main)

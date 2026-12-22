@@ -21,6 +21,8 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
+from event_log import logged
+
 MAX_SIDE = 1568
 LABEL_H = 22
 GAP = 4
@@ -80,7 +82,8 @@ def main():
             raise SystemExit(f"no such image: {p}")
     w, h = sheet(paths, args.out)
     print(f"wrote {args.out} {w}x{h}")
+    return {"images": len(paths)}
 
 
 if __name__ == "__main__":
-    main()
+    logged("contact-sheet", main)

@@ -17,14 +17,17 @@ for a change on any card, planned or already landed, and Claude replies on the c
 1. **Learns how the project is used** before judging it: git churn, logs, error and analytics
    tables, scheduled-job history, open issues. Usage decides what gets fixed first and what is
    dead, and it answers most of the questions Claude would otherwise ask you.
-2. **Runs the machines** (tests with timings, linters, type checkers, security and
+2. **Reads the telemetry and logs** to find bugs and trends: which errors real users hit, what is
+   getting slower, which job quietly stopped. It traces each one to the code, and checks the
+   logs again after the fix ships.
+3. **Runs the machines** (tests with timings, linters, type checkers, security and
    dead-dependency scanners) while read-only reviewers each read one area of the repo in full.
-3. **Verifies every finding itself.** A reviewer's "certain" is only a lead: Claude re-reads the
+4. **Verifies every finding itself.** A reviewer's "certain" is only a lead: Claude re-reads the
    code or reproduces the failure before changing anything, and records the findings that turn
    out wrong.
-4. **Lands small PRs** grouped by kind (app bugs, UI, tests and guards, docs, dead code), each
+5. **Lands small PRs** grouped by kind (app bugs, UI, tests and guards, docs, dead code), each
    with before/after screenshots and a measured number where there is one.
-5. **Files the rest as GitHub issues** with evidence, and asks you about only the handful of
+6. **Files the rest as GitHub issues** with evidence, and asks you about only the handful of
    calls that are truly yours: data deletion, privacy and access, secrets, alerts that message
    people, money.
 
@@ -75,6 +78,7 @@ Then, in a repo:
 - "project upgrade"
 - "audit this repo and clean it up, especially the map view"
 - "what's dead in here?"
+- "check the logs for bugs and fix them"
 - "tech debt sweep, but don't touch billing"
 
 A full read of a large repo costs millions of tokens across the reviewers. The skill tells you

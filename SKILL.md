@@ -36,8 +36,8 @@ becoming a wrong fix or a wrong line in the report.
 ## The shape of a run
 
 1. Sync and size the repo, and learn how it is used.
-2. Read the telemetry and logs for bugs and trends, and start the machines (tests, linters,
-   analyzers), which keep running while reviewers read.
+2. Read the telemetry and logs for bugs and trends, audit the prompts, and start the machines
+   (tests, linters, analyzers), which keep running while reviewers read.
 3. Fan out read-only reviewers, one per area.
 4. Verify, then open the **Planned & Changed** page with everything you intend to do.
 5. Fix in a few small PRs with screenshots, landed one at a time, keeping the page current and
@@ -157,6 +157,25 @@ for real. Read them yourself, before the briefs go out, from the sources you fou
 - No telemetry, or errors that vanish without a trace? That gap is a finding. Say it under
   coverage, along with any source you couldn't reach and the dates you did read.
 
+### Audit the prompts
+
+Agent instructions and prompts go stale like code, and no linter reads them. In each repo, run
+`/doctor prompt-audit` (the Skill tool: `doctor`, args `prompt-audit`; if that isn't available,
+`claude-api` with the same args). It checks prompt text against the current model and against the
+repo itself: dated wording, commands and paths that no longer exist, files that contradict each
+other. Neither skill here (another agent)? Say under coverage that the audit didn't run.
+
+- **Run it in this session, not in a reviewer.** Its safety rules don't reach a subagent.
+- **Name the repo and widen the scope.** By itself it covers only the agent's own files
+  (`CLAUDE.md`, `AGENTS.md`, rules, skills, commands). Give it the prompts the project sends or
+  serves too: system prompts, tool descriptions, skills the repo publishes.
+- **It proposes and never edits.** Treat its report like a reviewer's: verify each finding in
+  step 4, and land the ones that hold in step 5. Before landing a change to a prompt the app
+  sends, run its eval or a real before-and-after.
+- **Still the owner's call:** loosening an approval rule, a prohibition or a safety check, and
+  any edit outside the repo (`~/.claude`, a parent folder's `CLAUDE.md`).
+- A clean result is a result. Say so; don't invent edits.
+
 ## 3. Fan out reviewers
 
 One read-only reviewer per area, launched together. Typical areas: models and controllers,
@@ -234,7 +253,7 @@ running record; it replaces a long chat summary.
 ## 5. Fix, with screenshots, and keep the page current
 
 Group fixes into a few PRs by kind, so each is reviewable and revertible on its own: app bugs;
-UI; tests and guards; docs and agent instructions; unused dependencies and dead config. One
+UI; tests and guards; docs, agent instructions and prompts; unused dependencies and dead config. One
 worktree per PR, removed when its PR merges. Follow the repo's landing rules (CI, review bots,
 squash-merge, deploy, check the live result).
 

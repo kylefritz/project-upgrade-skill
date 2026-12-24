@@ -22,6 +22,7 @@ for a change on any card, planned or already landed, and Claude replies on the c
    logs again after the fix ships.
 3. **Runs the machines** (tests with timings, linters, type checkers, security and
    dead-dependency scanners) while read-only reviewers each read one area of the repo in full.
+   It also runs `/doctor prompt-audit` on the repo's agent instructions and prompts.
 4. **Verifies every finding itself.** A reviewer's "certain" is only a lead: Claude re-reads the
    code or reproduces the failure before changing anything, and records the findings that turn
    out wrong.
